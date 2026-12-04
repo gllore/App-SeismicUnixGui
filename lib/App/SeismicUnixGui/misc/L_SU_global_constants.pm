@@ -867,6 +867,7 @@ sub get_developer_sunix_category_h {
 		_suifft      => $developer_sunix_categories[14],
 		_suminphase  => $developer_sunix_categories[14],		
 		_suphasevel  => $developer_sunix_categories[14],
+		_suradon      => $developer_sunix_categories[14],
 		_suspecfk    => $developer_sunix_categories[14],
 		_suspecfx    => $developer_sunix_categories[14],
 		_sutaup      => $developer_sunix_categories[14],
@@ -1006,6 +1007,7 @@ my @sunix_transform_programs = (
 	"suhilb",
 	"suicepstrum", "suifft", "suphasevel", "suspecfk",
 	"suminphase",
+	"suradon",
 	"suspecfx", "sutaup",
 );
 

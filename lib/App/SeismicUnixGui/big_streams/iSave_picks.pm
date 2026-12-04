@@ -228,7 +228,7 @@ sub calc {
 
     }
     else {
-        print("1. iSave_picks, no urpose:---$iSave_picks->{_purpose}---\n");
+        print("1. iSave_picks, no purpose:---$iSave_picks->{_purpose}---\n");
     }
 
 =head2

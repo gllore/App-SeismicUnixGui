@@ -9,7 +9,7 @@ Created on Sat Jan 17 18:23:04 2026
 import os
 import sys
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 # tests follow
 # env = myProject_config()
@@ -75,7 +75,7 @@ class ProjectPaths:
         Project_config = dict(self.env.project_config)
 
         # Validate required keys exist
-        required = ["PROJECT_HOME", "site", "date", "component", "line"]
+        required = ["PROJECT_HOME", "site", "spare_dir", "date", "component", "line", "subUser"]
         missing = [k for k in required if k not in Project_config]
         if missing:
             raise KeyError(f"Missing required keys in Project_config: {missing}")
@@ -83,6 +83,7 @@ class ProjectPaths:
         # Coerce types for path building
         project_home = _as_path(Project_config["PROJECT_HOME"], "PROJECT_HOME")
         site         = _as_str(Project_config["site"], "site")
+        spare_dir    = _as_str(Project_config["spare_dir"],"spare_dir")
         date         = _as_str(Project_config["date"], "date")
         component    = _as_str(Project_config["component"], "component")
         line         = _as_str(Project_config["line"], "line")
@@ -91,7 +92,7 @@ class ProjectPaths:
         # Derived paths
         Project_config["WELL"]    = project_home / "well"
         Project_config["SEISMIC"] = project_home / "seismics"
-        Project_config["SITE_DATE_COMPONENT_LINE"] = Path(site) / date / component / line
+        Project_config["SITE_DATE_COMPONENT_LINE"] = Path(site)/spare_dir/date/component/line
 
         Project_config["DATA_SEISMIC"]      = Project_config["SEISMIC"] / "data"
         Project_config["DATA_SEISMIC_BIN"]  = Project_config["DATA_SEISMIC"] / Project_config["SITE_DATE_COMPONENT_LINE"] / "bin" / subUser

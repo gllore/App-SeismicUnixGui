@@ -5,7 +5,7 @@ package App::SeismicUnixGui::misc::L_SU_path;
 
 =head2 SYNOPSIS 
 
- PERL PROGRAM NAME: L_SUV_path 
+ PERL PROGRAM NAME: L_SU_path 
  AUTHOR: 	Juan Lorenzo
  DATE: 		October 5, 2022
 
@@ -789,13 +789,14 @@ my $specifications_path_w_colon = {
 	  . $developer_sunix_categories[14],
 	_suphasevel => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
+	_suradon => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[14],  
 	_suspecfk => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_suspecfx => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_sutaup => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
-
 	_las2su => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[15],
 	_subackus => $global_libs_w_colon->{_specs} . '::'
@@ -1430,13 +1431,14 @@ my $specifications_path_w_slash = {
 	  . $developer_sunix_categories[14],
 	_suphasevel => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
+	_suradon => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[14],
 	_suspecfk => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
 	_suspecfx => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
 	_sutaup => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
-
 	_las2su => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[15],
 	_subackus => $global_libs_w_slash->{_specs} . '/'

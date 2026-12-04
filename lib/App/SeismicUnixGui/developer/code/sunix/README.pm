@@ -18,7 +18,7 @@ version of main
 
 Set text to find and change
 
-=item sudocpm_nameNnumber.pm
+=item sudoc2pm_nameNnumber.pm
 
 Name of the program
 and its program-group number
@@ -35,7 +35,7 @@ Will automatically be linked
 to opening relevant directories.
 
 ONLY sudoc2pm_pt2.pl uses this file
-but after sudoc2pm_pt1.pl is run
+and after sudoc2pm_pt1.pl is run
 susynlv 7
 
 =item sudoc2pm_pt1.pl
@@ -59,7 +59,7 @@ The first item is the module name
 The second item list is theThe name of the number of
 the program group (migration=6)
 You can take these definitions from the
-module: sudocpm_nameNnumber.pm
+module: sudoc2pm_nameNnumber.pm
 
  Program group names and numbers:
 
@@ -84,14 +84,15 @@ $developer_sunix_categories[17] = '';
 total modules: 290, of which 2 are for linux commands
 Total Tools; 13 2-linux, 1-C, 1 sioseis, 1 fortran
 
-
+Note: Run this command from the command line in teh directory
+where this program resides e.g., perl sudoc2pt_pt1.pl
 
 2. Finally, before your run sudoc2pm.pt1.pl enter a line in
 L_SU_global_constants.pm e.g., 
 
   _sukdmig3d    => $developer_sunix_categories[6],
   
- (TODO: these lines can be written by sudoc2pm_pt1.pl)
+ (TODO: these lines should be written by sudoc2pm_pt1.pl)
 
 =item sudoc2pm_pt2.pl
 
@@ -103,7 +104,7 @@ After running sudoc2pm_pt1.pl but BEFORE
 running sudoc2pm_pt2.pl:
 
 1. populate the following
-file if needed:
+file ONLY IF needed:
 
 ~/developer/Stripped/group_name/program_name_changes.txt
 
@@ -127,6 +128,8 @@ program_name.config
 e.g.,
 ~/configs/statsMath/suop.config
 
+Note: Run this command from the command line in teh directory
+where this program resides e.g., perl sudoc2pt_pt1.pl
 
 =item
 
@@ -141,7 +144,7 @@ Add the following lines in L_SU_path.pm:
 	 	_sukdmig3d => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[6],
 	  
-	 (TODO: these lines can be written by sudoc2pm_pt2.pl)
+	 (TODO: these lines should be written by sudoc2pm_pt2.pl)
 
 =back
 
