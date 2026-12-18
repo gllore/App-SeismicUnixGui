@@ -625,6 +625,7 @@ sub get_developer_sunix_category_h {
 		_segyhdrmod   => $developer_sunix_categories[4],
 		_segyhdrs     => $developer_sunix_categories[4],
 		_setbhed      => $developer_sunix_categories[4],
+		_sfget        => $developer_sunix_categories[4],
 		_su3dchart    => $developer_sunix_categories[4],
 		_suabshw      => $developer_sunix_categories[4],
 		_suaddhead    => $developer_sunix_categories[4],
@@ -821,13 +822,14 @@ sub get_developer_sunix_category_h {
 		_xpicker         => $developer_sunix_categories[2],		
 		_xwigb           => $developer_sunix_categories[2],
 
+		_sfwindow => $developer_sunix_categories[11],
 		_suflip  => $developer_sunix_categories[11],
 		_sugain  => $developer_sunix_categories[11],
 		_sugprfb => $developer_sunix_categories[11],
 		_sukill  => $developer_sunix_categories[11],
 		_sumute  => $developer_sunix_categories[11],
-		_suramp  => $developer_sunix_categories[11],
 		_supad   => $developer_sunix_categories[11],
+		_suramp  => $developer_sunix_categories[11],
 		_susort  => $developer_sunix_categories[11],
 		_susplit => $developer_sunix_categories[11],
 		_suvcat  => $developer_sunix_categories[11],
@@ -909,6 +911,7 @@ my @sunix_filter_programs = (
 );
 
 my @sunix_header_programs = (
+	"sfget",
 	"segyclean", "segyhdrmod", "segyhdrs", "setbhed",
 	"su3dchart", "suabshw", "suaddhead", "suaddstatics",
 	"suahw", "suascii", "suazimuth", "sucdpbin",
@@ -989,6 +992,7 @@ my @sunix_plot_programs = (
 );
 
 my @sunix_shapeNcut_programs = (
+	"sfwindow",
 	"suflip", "sugain", "sugprfb", "sukill", "sumute", "susort",
 	"suramp",
 	"susplit", "suwind", "supad", "suvcat",

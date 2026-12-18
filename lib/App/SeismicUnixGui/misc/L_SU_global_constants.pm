@@ -798,6 +798,7 @@ sub get_developer_sunix_category_h {
 		_pswigb          => $developer_sunix_categories[2],
 		_pswigp          => $developer_sunix_categories[2],
 		_scmap           => $developer_sunix_categories[2],
+		_sfimage         => $developer_sunix_categories[2],
 		_spsplot         => $developer_sunix_categories[2],
 		_supscontour     => $developer_sunix_categories[2],
 		_supscube        => $developer_sunix_categories[2],
@@ -822,13 +823,14 @@ sub get_developer_sunix_category_h {
 		_xpicker         => $developer_sunix_categories[2],		
 		_xwigb           => $developer_sunix_categories[2],
 
+		_sfwindow => $developer_sunix_categories[11],
 		_suflip  => $developer_sunix_categories[11],
 		_sugain  => $developer_sunix_categories[11],
 		_sugprfb => $developer_sunix_categories[11],
 		_sukill  => $developer_sunix_categories[11],
 		_sumute  => $developer_sunix_categories[11],
-		_suramp  => $developer_sunix_categories[11],
 		_supad   => $developer_sunix_categories[11],
+		_suramp  => $developer_sunix_categories[11],
 		_susort  => $developer_sunix_categories[11],
 		_susplit => $developer_sunix_categories[11],
 		_suvcat  => $developer_sunix_categories[11],
@@ -978,6 +980,7 @@ my @sunix_picks_programs = (
 );
 
 my @sunix_plot_programs = (
+	"sfimage",
     "elaps", "lcmap", "lprop", "psbbox",
 	"pscontour", "pscube", "pscubecontour", "psepsi",
 	"psgraph", "psimage", "pslabel", "psmanager",
@@ -991,6 +994,7 @@ my @sunix_plot_programs = (
 );
 
 my @sunix_shapeNcut_programs = (
+	"sfwindow",
 	"suflip", "sugain", "sugprfb", "sukill", "sumute", "susort",
 	"suramp",
 	"susplit", "suwind", "supad", "suvcat",

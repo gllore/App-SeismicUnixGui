@@ -700,6 +700,8 @@ my $specifications_path_w_colon = {
 	  . $developer_sunix_categories[2],	  
 	_xwigb => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[2],
+	_sfimage => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[2],
 
 	_suflip => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[11],
@@ -722,6 +724,8 @@ my $specifications_path_w_colon = {
 	_suvcat => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[11],
 	_suwind => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[11],
+	_sfwindow => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[11],
 
 	_cpftrend => $global_libs_w_colon->{_specs} . '::'
@@ -1347,6 +1351,8 @@ my $specifications_path_w_slash = {
 	  . $developer_sunix_categories[2],	  
 	_xwigb => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[2],
+	_sfimage => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[2],
 
 	_suflip => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[11],
@@ -1369,6 +1375,8 @@ my $specifications_path_w_slash = {
 	_suvcat => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[11],
 	_suwind => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[11],
+	_sfwindow => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[11],
 
 	_cpftrend => $global_libs_w_slash->{_specs} . '/'

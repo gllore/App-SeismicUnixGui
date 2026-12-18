@@ -3,7 +3,7 @@ package App::SeismicUnixGui::developer::code::sunix::sfdoc;
 use strict;
 use warnings;
 use File::Spec;
-our $VERSION = '0.0.1';
+our $VERSION = '0.0.2';
 
 sub new { bless {}, shift }
 
@@ -51,7 +51,34 @@ sub read_document {
 
     s/\r?\n\z// for @lines;
 
+    return $self->window_axes(\@lines) if $program eq "sfwindow";
     return \@lines;
+}
+
+# sfwindow uses # for the axis, not a literal parameter name. The RSF
+# header defines SF_MAX_DIM as 9. Omit optional settings unless selected:
+# n and max, for example, describe alternative limits on a window.
+sub window_axes {
+    my ($self, $lines) = @_;
+    my (@expanded, $parameters);
+    for my $line (@$lines) {
+        if ($line =~ /^\s*\[([A-Z][A-Z0-9 _-]*)\]\s*$/) {
+            $parameters = $1 eq 'PARAMETERS';
+        }
+        if ($parameters && $line =~ /^\s*(\w+)\s*\|\s*(d|f|j|max|min|n)#\s*\|\s*=\s*([^|]*)\|([^|]*)\|(.*)$/) {
+            my ($type, $base, $default, $range, $description) = ($1,$2,$3,$4,$5);
+            $default =~ s/\s+$//;
+            for my $axis (1 .. 9) {
+                my $detail = $description;
+                $detail =~ s/#-th dimension/dimension $axis/g;
+                $detail .= " (Madagascar default: $default)" if length $default;
+                push @expanded, "$type | $base$axis | = |$range| $detail";
+            }
+        } else {
+            push @expanded, $line;
+        }
+    }
+    return \@expanded;
 }
 
 # Keep the two arrays aligned, including parameters with no default.
@@ -90,6 +117,10 @@ sub parameters {
 =head1 sfdoc
 
 =head2 CHANGES and their DATES
+
+V0.0.2 December 18, 2026. Expand sfwindow axis placeholders into
+numbered names for configuration, Perl methods and POD. Keep optional
+axis values empty so Madagascar determines the defaults at runtime.
 
 V0.0.1 December 18, 2026. Format Madagascar sections and parameter
 names as POD headings for the Tk viewer without changing the raw input.

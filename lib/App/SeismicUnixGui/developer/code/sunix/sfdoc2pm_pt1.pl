@@ -31,6 +31,11 @@ $developer_sunix_categories[17] = '';
 
 =head2 CHANGES and their DATES
 
+B<V1.2.3 December 18, 2026>
+
+Expand the six sfwindow parameter families for axes 1 through 9 before
+validating Perl names. The original Madagascar text file is unchanged.
+
 B<V1.2.2 December 18, 2026>
 
 Write Madagascar documentation as navigable POD sections and parameter
@@ -68,7 +73,7 @@ V1.1.2 Dec 17 2026 Automatically add the selected program to the
 =cut
 
 use Moose;
-our $VERSION = '1.2.2';
+our $VERSION = '1.2.3';
 
 use FindBin qw($RealBin);
 use Cwd qw(abs_path);
