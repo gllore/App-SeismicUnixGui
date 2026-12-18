@@ -252,6 +252,8 @@ my $specifications_path_w_colon = {
 	  . $developer_sunix_categories[0],
 	_wtuncomp => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[0],
+	_sfsegyread => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[0],
 
 	_sudatumk2dr => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[1],
@@ -378,6 +380,8 @@ my $specifications_path_w_colon = {
 	_suxedit => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[4],
 	_swapbhed => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[4],
+	_sfget => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[4],
 
 	_suinvco3d => $global_libs_w_colon->{_specs} . '::'
@@ -788,14 +792,14 @@ my $specifications_path_w_colon = {
 	_suminphase => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_suphasevel => $global_libs_w_colon->{_specs} . '::'
-	  . $developer_sunix_categories[14],
-	_suradon => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],  
 	_suspecfk => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_suspecfx => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_sutaup => $global_libs_w_colon->{_specs} . '::'
+	  . $developer_sunix_categories[14],
+	_suradon => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[14],
 	_las2su => $global_libs_w_colon->{_specs} . '::'
 	  . $developer_sunix_categories[15],
@@ -894,6 +898,8 @@ my $specifications_path_w_slash = {
 	_wtcomp => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[0],
 	_wtuncomp => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[0],
+	_sfsegyread => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[0],
 
 	_sudatumk2dr => $global_libs_w_slash->{_specs} . '/'
@@ -1021,6 +1027,8 @@ my $specifications_path_w_slash = {
 	_suxedit => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[4],
 	_swapbhed => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[4],
+	_sfget => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[4],
 
 	_suinvco3d => $global_libs_w_slash->{_specs} . '/'
@@ -1431,13 +1439,13 @@ my $specifications_path_w_slash = {
 	  . $developer_sunix_categories[14],
 	_suphasevel => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
-	_suradon => $global_libs_w_slash->{_specs} . '/'
-	  . $developer_sunix_categories[14],
 	_suspecfk => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
 	_suspecfx => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
 	_sutaup => $global_libs_w_slash->{_specs} . '/'
+	  . $developer_sunix_categories[14],
+	_suradon => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[14],
 	_las2su => $global_libs_w_slash->{_specs} . '/'
 	  . $developer_sunix_categories[15],

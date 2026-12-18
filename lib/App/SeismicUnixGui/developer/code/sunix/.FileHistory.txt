@@ -1,11 +1,12 @@
+/home/gllore/LRTF/seismics/pl/Huntsville//071723/H/1/gllore/jun2.pl
+/home/gllore/LRTF/seismics/pl/Huntsville/wet_mound_Jun2026/061026/Z/StoN_G100Hz_hammer/gllore/5D.suphasevel.pl
+/home/gllore/LRTF/seismics/pl/Huntsville/wet_mound_Jun2026/061026/Z/StoN_G100Hz_hammer/gllore/7C.taup_dispersion.pl
+/home/gllore/LRTF/seismics/pl/Huntsville/wet_mound_Jun2026/061026/Z/StoN_G100Hz_hammer/gllore/7B.sutaup.pl
+/home/gllore/LRTF/seismics/pl/Huntsville/wet_mound_Jun2026/061026/Z/StoN_G100Hz_hammer/gllore/7D.view_sfradon_dispersion.pl
+/home/gllore/LRTF/seismics/pl/Huntsville/wet_mound_Jun2026/061026/Z/StoN_G100Hz_hammer/gllore/7BII.sutaup_out.pl
 /home/gllore/learning_phase_reduction/seismics/pl/NA/NA/010226/HZ/1/gllore/2.make_synthetic_data
 /home/gllore/mars_yard/seismics/data/JPL/reference_P100Hz/072524/Z/1/su/gllore/junk.su
 /home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/view_segy2su.pl
 /home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/4.view_prep4mmodpg.pl
 /home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/1.segy2su_loop.pl
 /home/gllore/mars_yard/seismics/data/JPL/reference_P100Hz/072524/Z/1/segy/gllore/6sps_geom3.segy
-/home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/2b.view_6_sps.pl
-/home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/5a.geom4suphasevel_6sps.pl
-/home/gllore/mars_yard/seismics/data/JPL/reference_P100Hz/072524/Z/1/su/gllore/6sps_geom3.su
-/home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/6.su2segy.pl
-/home/gllore/mars_yard/seismics/pl/JPL/reference_P100Hz/072524/Z/1/gllore/3e.view_stackByOffset.pl

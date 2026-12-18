@@ -1,6 +1,20 @@
 package App::SeismicUnixGui::developer::code::sunix::sunix_package;
 use Moose;
-our $VERSION = '0.0.1';
+our $VERSION = '0.0.2';
+
+=head1 sunix_package.pm
+
+=head2 CHANGES and their DATES
+
+B<V0.0.2 Dec 17 2026>
+
+C<write_spec()> now accepts the optional last parameter index from
+C<sfdoc2pm_pt1.pl> and passes it to C<get_header_section()> in
+C<sunix_spec.pm>. The caller supplies C<$#names>, so two parameters
+give an index of 1. Existing SU callers can still omit the argument.
+
+=cut
+
 
 
 =head2 declare modules
@@ -251,6 +265,9 @@ sub set_spec_file_out {
 #print("sunix_package,set_spec_file_out,_spec_file_out:  $sunix_package->{_spec_file_out}\n");
 }
 
+# SF and SU documentation use the same array-of-lines representation.
+sub set_sfdoc_aref { shift->set_sudoc_aref(@_) }
+
 =head2 sub set_sudoc_aref
 
   print("sunix_package,sudoc @{$sunix_package->{_sudoc_aref}}\n");
@@ -279,7 +296,7 @@ sub set_sudoc_aref {
 
 }
 
-=pod sub write_config 
+=head2 sub write_config 
 
  open and write configuration 
  file
@@ -318,7 +335,7 @@ sub write_config {
 	}
 }
 
-=pod sub write_pm 
+=head2 sub write_pm 
 
  open  and write 
  to the package
@@ -494,7 +511,7 @@ sub write_pm {
 
 }
 
-=pod sub write_spec
+=head2 sub write_spec
 
  open and write specification file 
  file
@@ -504,7 +521,7 @@ sub write_pm {
 =cut
 
 sub write_spec {
-	my ($self)     = shift;
+	my ($self, $max_index) = @_;
 	
 	my $sunix_spec = sunix_spec->new();
 	
@@ -512,7 +529,7 @@ sub write_spec {
 	
 	my $name       = $sunix_package->{_package_name};
 	$sunix_spec->set_package_name($name);
-	my $header = $sunix_spec->get_header_section();
+	my $header = $sunix_spec->get_header_section($max_index);
 	my $body   = $sunix_spec->get_body_section();
 	my $subs   = $sunix_spec->get_subroutine_section();
 	my $tail   = $sunix_spec->get_tail_section();

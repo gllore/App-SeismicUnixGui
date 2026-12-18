@@ -29,6 +29,13 @@ package App::SeismicUnixGui::configs::big_streams::Project_config;
 
  Nov 2026 Added madagascar option
 
+B<Version 1.0.3, December 17, 2026>
+
+Added support for Madagascar Regularly Sampled Format (RSF) data.
+C<DATA_SEISMIC_RSF()> returns the project path for RSF files. When
+Madagascar is selected in C<Project.config>, C<make_local_dirs()> creates
+both the Madagascar working directory and the RSF data directory.
+
 =head2 Declare variables in namespace
 
  
@@ -38,7 +45,7 @@ use Moose;
 use File::Copy qw(copy);
 use File::Spec;
 use Carp qw(croak);
-our $VERSION = '1.0.2';
+our $VERSION = '1.0.3';
 
 use aliased 'App::SeismicUnixGui::misc::manage_dirs_by';
 use App::SeismicUnixGui::misc::control '0.0.3';
@@ -111,6 +118,7 @@ my $Project = {
 	_DATA_SEISMIC_PASSCAL_SEGY => '',
 	_DATA_SEISMIC_R            => '',
 	_DATA_SEISMIC_RSEIS        => '',
+	_DATA_SEISMIC_RSF          => '',
 	_DATA_SEISMIC_SAC          => '',
 	_DATA_SEISMIC_SEG2         => '',
 	_DATA_SEISMIC_SEGB         => '',
@@ -291,17 +299,13 @@ sub _change_basic_dirs {
 	$madagascar_logic = $control->set_str2logic( $CFG[25] );
 	$matlab_logic  = $control->set_str2logic( $CFG[27] );
 	$immodpg_logic = $control->set_str2logic( $CFG[29] );
-	$r_logic       = $control->set_str2logic( $CFG[31] );
-	$sqlite_logic  = $control->set_str2logic( $CFG[33] );
+	$r_logic       = 0;
+	$sqlite_logic  = $control->set_str2logic( $CFG[31] );
 
 #print("L495 Project_config,_change_basic_dirs PROJECT_HOME=$Project->{_PROJECT_HOME}\n");
 # print("1. Project_config,_change_basic_dirs spare_dir=----$spare_dir----\n");
 
-=head2
-
- a conversion  
- from hydraulic fracturing format
- into seismic format
+=head2 Convert hydraulic fracturing format to seismic format
  
 =cut
 
@@ -696,6 +700,11 @@ sub _system_dirs {
 	  . '/sierra_segy' . '/'
 	  . $subUser;
 
+	my $DATA_SEISMIC_RSF =
+		$DATA_SEISMIC . '/'
+	  . $DATE_LINE_COMPONENT_STAGE_PROCESS . '/rsf' . '/'
+	  . $subUser;
+
 	my $DATA_SEISMIC_SU =
 		$DATA_SEISMIC . '/'
 	  . $DATE_LINE_COMPONENT_STAGE_PROCESS . '/su' . '/'
@@ -823,6 +832,7 @@ sub _system_dirs {
 	$Project->{_DATA_SEISMIC_PASSCAL_SEGY} = $DATA_SEISMIC_PASSCAL_SEGY;
 	$Project->{_DATA_SEISMIC_R}            = $DATA_SEISMIC_R;
 	$Project->{_DATA_SEISMIC_RSEIS}        = $DATA_SEISMIC_RSEIS;
+	$Project->{_DATA_SEISMIC_RSF}          = $DATA_SEISMIC_RSF;
 	$Project->{_DATA_SEISMIC_SAC}          = $DATA_SEISMIC_SAC;
 	$Project->{_DATA_SEISMIC_SEG2}         = $DATA_SEISMIC_SEG2;
 	$Project->{_DATA_SEISMIC_SEGB}         = $DATA_SEISMIC_SEGB;
@@ -1224,6 +1234,11 @@ sub system_dirs {
 	  . '/rseis' . '/'
 	  . $subUser;
 
+	my $DATA_SEISMIC_RSF =
+		$DATA_SEISMIC . '/'
+	  . $DATE_LINE_COMPONENT_STAGE_PROCESS . '/rsf' . '/'
+	  . $subUser;
+
 	my $DATA_SEISMIC_SAC =
 		$DATA_SEISMIC . '/'
 	  . $DATE_LINE_COMPONENT_STAGE_PROCESS . '/sac' . '/'
@@ -1383,6 +1398,7 @@ sub system_dirs {
 	$Project->{_DATA_SEISMIC_PASSCAL_SEGY} = $DATA_SEISMIC_PASSCAL_SEGY;
 	$Project->{_DATA_SEISMIC_R}            = $DATA_SEISMIC_R;
 	$Project->{_DATA_SEISMIC_RSEIS}        = $DATA_SEISMIC_RSEIS;
+	$Project->{_DATA_SEISMIC_RSF}          = $DATA_SEISMIC_RSF;
 	$Project->{_DATA_SEISMIC_SAC}          = $DATA_SEISMIC_SAC;
 	$Project->{_DATA_SEISMIC_SEG2}         = $DATA_SEISMIC_SEG2;
 	$Project->{_DATA_SEISMIC_SEGB}         = $DATA_SEISMIC_SEGB;
@@ -1628,6 +1644,16 @@ sub DATA_SEISMIC_R {
 sub DATA_SEISMIC_RSEIS {
     _set_dirs();
     return $Project->{_DATA_SEISMIC_RSEIS};
+}
+sub DATA_SEISMIC_RSF {
+	_set_dirs();
+
+	my $DATA_SEISMIC_RSF = $Project->{_DATA_SEISMIC_RSF};
+
+	$control->set_infection($DATA_SEISMIC_RSF);
+	$DATA_SEISMIC_RSF = $control->get_ticksBgone;
+
+	return ($DATA_SEISMIC_RSF);
 }
 
 sub DATA_SEISMIC_SAC {
@@ -1955,7 +1981,7 @@ sub make_local_dirs {
 	my $DATA_SEISMIC_MATLAB = $Project->{_DATA_SEISMIC_MATLAB};
 	my $DATA_SEISMIC_XL     = $Project->{_DATA_SEISMIC_XL};
 	my $GEOMAPS_IMAGES      = $Project->{_GEOMAPS_IMAGES};
-	my $GEOMAPS_BIN         = $Project->{_GEOMAPS_BIN};
+	my $GEOMAPS_BIN         = $Project->{_DATA_GEOMAPS_BIN};
 	my $GEOMAPS_IMAGES_JPEG = $Project->{_GEOMAPS_IMAGES_JPEG};
 	my $GEOMAPS_IMAGES_PNG  = $Project->{_GEOMAPS_IMAGES_PNG};
 	my $GEOMAPS_IMAGES_TIF  = $Project->{_GEOMAPS_IMAGES_TIF};
@@ -2028,9 +2054,15 @@ sub make_local_dirs {
 	}
 
 
-	if ( $Project->{_madagascar_is_selected} ) {
-		$manage_dirs_by->make_dir($MADAGASCAR);
-	}
+if ( $Project->{_madagascar_is_selected} ) {
+
+    $manage_dirs_by->make_dir($MADAGASCAR);
+
+    my $DATA_SEISMIC_RSF =
+        $Project->{_DATA_SEISMIC_RSF};
+
+    $manage_dirs_by->make_dir($DATA_SEISMIC_RSF);
+}
 
 	if ( $Project->{_matlab_is_selected} ) {
 		$manage_dirs_by->make_dir($MATLAB_SEISMIC);
@@ -2094,17 +2126,16 @@ sub make_local_dirs {
 		$manage_dirs_by->make_dir($DATABASE_SEISMIC_SQLITE);
 	}
 
-
 	my $MMODPG            = $Project->{_MMODPG};
 	my $IMMODPG_INVISIBLE = $Project->{_IMMODPG_INVISIBLE};
 
-	if ( $Project->{_mmodpg_is_selected} ) {
+	# if ( $Project->{_mmodpg_is_selected} ) {
 
-		print("Project_config,IMMODPG= $MMODPG\n");
-		$manage_dirs_by->make_dir($MMODPG);
-		$manage_dirs_by->make_dir($IMMODPG_INVISIBLE);
+	# 	print("Project_config,IMMODPG= $MMODPG\n");
+	# 	$manage_dirs_by->make_dir($MMODPG);
+	# 	$manage_dirs_by->make_dir($IMMODPG_INVISIBLE);
 
-	}
+	# }
 
 	my $IMMODPG = $Project->{_IMMODPG};
 
@@ -2116,7 +2147,6 @@ sub make_local_dirs {
 	}
 
 	my $TEMP_FAST_TOMO = $Project->{_TEMP_FAST_TOMO};
-
 
 	my $ISOLA = $Project->{_ISOLA};
 
@@ -2138,13 +2168,13 @@ sub make_local_dirs {
 
 	my $DATA_SEISMIC_SAC = $Project->{_DATA_SEISMIC_SAC};
 
-
 	my $DATA_SEISMIC_SU      = $Project->{_DATA_SEISMIC_SU};
 	my $DATA_SEISMIC_SU_RAW  = $Project->{_DATA_SEISMIC_SU_RAW};
 	my $TEMP_DATA_SEISMIC_SU = $Project->{_TEMP_DATA_SEISMIC_SU};
 
 	$manage_dirs_by->make_dir($DATA_SEISMIC_SU);
 	$manage_dirs_by->make_dir($DATA_SEISMIC_SEGY_RAW);
+	$manage_dirs_by->make_dir($DATA_SEISMIC_SU_RAW);
 
 	my $DATA_SEISMIC_TXT = $Project->{_DATA_SEISMIC_TXT};
 

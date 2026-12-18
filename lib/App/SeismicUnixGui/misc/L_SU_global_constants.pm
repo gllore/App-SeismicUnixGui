@@ -579,6 +579,7 @@ sub get_developer_sunix_category_h {
 		_segyread      => $developer_sunix_categories[0],
 		_segyscan      => $developer_sunix_categories[0],
 		_segywrite     => $developer_sunix_categories[0],
+		_sfsegyread    => $developer_sunix_categories[0],
 		_suoldtonew    => $developer_sunix_categories[0],
 		_supack1       => $developer_sunix_categories[0],
 		_supack2       => $developer_sunix_categories[0],
@@ -624,6 +625,7 @@ sub get_developer_sunix_category_h {
 		_segyhdrmod   => $developer_sunix_categories[4],
 		_segyhdrs     => $developer_sunix_categories[4],
 		_setbhed      => $developer_sunix_categories[4],
+		_sfget        => $developer_sunix_categories[4],
 		_su3dchart    => $developer_sunix_categories[4],
 		_suabshw      => $developer_sunix_categories[4],
 		_suaddhead    => $developer_sunix_categories[4],
@@ -857,17 +859,17 @@ sub get_developer_sunix_category_h {
 		_dctcomp     => $developer_sunix_categories[14],
 		_suamp       => $developer_sunix_categories[14],
 		_succepstrum => $developer_sunix_categories[14],
+		_succwt      => $developer_sunix_categories[14],
 		_sucepstrum  => $developer_sunix_categories[14],
 		_sucwt       => $developer_sunix_categories[14],
-		_succwt      => $developer_sunix_categories[14],
 		_sufft       => $developer_sunix_categories[14],
 		_sugabor     => $developer_sunix_categories[14],
-		_suicepstrum => $developer_sunix_categories[14],
 		_suhilb      => $developer_sunix_categories[14],
+		_suicepstrum => $developer_sunix_categories[14],
 		_suifft      => $developer_sunix_categories[14],
 		_suminphase  => $developer_sunix_categories[14],		
 		_suphasevel  => $developer_sunix_categories[14],
-		_suradon      => $developer_sunix_categories[14],
+		_suradon     => $developer_sunix_categories[14],
 		_suspecfk    => $developer_sunix_categories[14],
 		_suspecfx    => $developer_sunix_categories[14],
 		_sutaup      => $developer_sunix_categories[14],
@@ -886,12 +888,13 @@ sub get_developer_sunix_category_h {
 }
 
 my @sunix_data_programs = (
-	"ctrlstrip",   "data_in",       "data_out",  "dt1tosu",
-	"segbread",    "segdread",      "segyread",  "segyscan",
-	"segywrite",   "suoldtonew",    "supack1",   "supack2",
-	"suswapbytes", "suunpack1",     "suunpack2", "wpc1uncomp2",
-	"wpccompress", "wpcuncompress", "wptcomp",   "wptuncomp",
-	"wtcomp",      "wtuncomp",
+	"sfsegyread",
+	"ctrlstrip", "data_in", "data_out", "dt1tosu",
+	"segbread", "segdread", "segyread", "segyscan",
+	"segywrite", "suoldtonew", "supack1", "supack2",
+	"suswapbytes", "suunpack1", "suunpack2", "wpc1uncomp2",
+	"wpccompress", "wpcuncompress", "wptcomp", "wptuncomp",
+	"wtcomp", "wtuncomp",
 );
 
 my @sunix_datum_programs =
@@ -907,6 +910,7 @@ my @sunix_filter_programs = (
 );
 
 my @sunix_header_programs = (
+	"sfget",
 	"segyclean", "segyhdrmod", "segyhdrs", "setbhed",
 	"su3dchart", "suabshw", "suaddhead", "suaddstatics",
 	"suahw", "suascii", "suazimuth", "sucdpbin",
