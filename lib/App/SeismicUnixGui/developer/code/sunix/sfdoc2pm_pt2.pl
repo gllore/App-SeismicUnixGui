@@ -11,7 +11,7 @@ PROGRAM NAME:  sfdoc2pm_pt2.pl
  			  spec-file to include correct
  			  bindings of the screen parameters 
  			  
- Version: 0.0.3
+ Version: 0.0.4
  Registers missing colon and slash paths in misc/L_SU_path.pm before updating bindings.
 
 =head2 USE
@@ -22,16 +22,11 @@ PROGRAM NAME:  sfdoc2pm_pt2.pl
 
 Select the same program in sfnameNcategory.txt as in Part 1.
 Optional bindings are read from developer/Stripped/<category>/<program>_changes.txt.
-Example binding rows
+Use zero-based parameter indices. For sfsegyread, bind bfile, hfile and tfile with
 
-3 su
-2 bin
-4 su
-7 bin
-
-You are now ready to run the current scripy.
-You may have to run this current script manually
-from within its directory e.g., ~developer/code/sunix/
+    0 bin
+    3 txt
+    12 rsf
 
  	Program group array and the directory names:
  		
@@ -55,6 +50,12 @@ $developer_sunix_categories[16] = '';
   	
 
 =head2 CHANGES and their DATES
+
+B<Version 0.0.4, December 18, 2026>
+
+Read the optional changes file once using its absolute project path.
+Validate zero-based parameter indices and support RSF directory bindings.
+Replace the generated sections on subsequent runs without duplicating them.
 
 B<Version 0.0.3, December 17, 2026>
 
@@ -99,9 +100,9 @@ use File::Spec;
 use File::Temp qw(tempfile);
 use File::Copy qw(copy);
 use File::Basename qw(dirname);
-our $VERSION = '0.0.3';
+our $VERSION = '0.0.4';
 use aliased 'App::SeismicUnixGui::developer::code::sunix::sfdoc2pm_nameNcategory';
-use aliased 'App::SeismicUnixGui::developer::code::sunix::update';
+
 
 my ($program, $index, $category) = sfdoc2pm_nameNcategory->new->selection;
 my $root = $ENV{SeismicUnixGui};
@@ -134,21 +135,55 @@ if ($text =~ /^my\s+\@\Q$array\E\s*=\s*\((.*?)\);/ms) {
 } else {
     die "Cannot find $array in $constants\n";
 }
+if (-e $changes) {
+    die "Cannot read $changes\n" unless -f $changes && -r _;
+    $plans{$spec} = apply_bindings($plans{$spec}, $changes, $max);
+} else {
+    print "No optional $changes. Keeping existing bindings.\n";
+}
 register_spec_paths("$root/misc/L_SU_path.pm", $program, $index);
 for my $file ($module, $spec, $constants) {
     save_changed($file, $plans{$file});
 }
-if (-e $changes) {
-    die "Cannot read $changes\n" unless -f $changes && -r _;
-    my $update = update->new;
-    $update->set_program($program, $index);
-    $update->set_spec_changes_base_file_name($program . '_changes');
-    $update->set_spec_changes();
-    $update->spec_changes();
-} else {
-    print "No optional $changes. Keeping existing bindings.\n";
-}
 print "$program ($category): ", scalar(@rows), " parameters, max_index = $max\n";
+
+# SF changes files use the same zero-based indices as the config array.
+sub apply_bindings {
+    my ($source, $path, $max) = @_;
+    my %types = (
+        bin => 'BIN', txt => 'TXT', text => 'TXT', rsf => 'RSF',
+        dat => 'DAT', segd => 'SEGD', segy => 'SEGY', sgy => 'SEGY',
+        su => 'SU', pl => 'PL',
+    );
+    my (%seen, %code);
+    my $slot = 0;
+    for my $row (split /\n/, read_text($path)) {
+        $row =~ s/#.*//;
+        next unless $row =~ /\S/;
+        my ($i, $type) = $row =~ /^\s*(0|[1-9]\d*)\s+(\w+)\s*$/;
+        die "Invalid binding '$row' in $path (indices 0..$max)\n"
+            unless defined $i && $i <= $max && exists $types{$type};
+        die "Duplicate binding for index $i in $path\n" if $seen{$i}++;
+        my $dir = $type eq 'pl' ? 'PL_SEISMIC' : 'DATA_SEISMIC_' . $types{$type};
+        my $ext = $type eq 'pl' ? '' : '$suffix_' . lc($types{$type});
+        $code{binding_index} .= "\t\$index[$slot] = $i;\n";
+        $code{file_dialog_type} .= "\t\$type[\$index[$slot]] = \$file_dialog_type->{_Data};\n";
+        $code{prefix} .= "\t\$prefix[ \$index[$slot] ] = '\$$dir' . \".'/'.\";\n";
+        $code{suffix} .= "\t\$suffix[ \$index[$slot] ] = '$ext';\n";
+        ++$slot;
+    }
+    die "No bindings in $path. Leaving the specification unchanged.\n" unless $slot;
+    for my $key (qw(binding_index file_dialog_type prefix suffix)) {
+        my $field = "_$key" . '_aref';
+        my $block = "\t# BEGIN SF $key\n$code{$key}\t# END SF $key\n";
+        # Replace only our generated lines. Preserve the surrounding template.
+        $source =~ s/^\t# BEGIN SF $key\n.*?^\t# END SF $key\n//ms;
+        my $count = ($source =~ s/^(\h*\$\w+_spec\h*->\{\Q$field\E\}\h*=\h*\\\@\w+;)/$block$1/gm);
+        die "Expected one assignment for $field in the specification\n" unless $count == 1;
+    }
+    print "Applied $slot bindings from $path\n";
+    return $source;
+}
 
 sub read_text {
     my ($path) = @_;
