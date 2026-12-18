@@ -3,7 +3,7 @@ use Moose;
 our $VERSION = '0.0.1';
 
 use aliased 'App::SeismicUnixGui::configs::big_streams::Project_config';
-use App::SeismicUnixGui::misc::SeismicUnix qw($bin $ps $rsf $segy $su $suffix_bin $suffix_ps $suffix_rsf $suffix_segy $suffix_su $suffix_txt $txt);
+use App::SeismicUnixGui::misc::SeismicUnix qw($bin $ps $segy $su $suffix_bin $suffix_ps $suffix_segy $suffix_su $suffix_txt $txt);
 use aliased 'App::SeismicUnixGui::misc::L_SU_global_constants';
 
 my $get                 = L_SU_global_constants->new();
@@ -78,11 +78,6 @@ my $max_index = 13;
 #	$index[1]	= 2; # inbound item is  bound
 #	$index[2]	= 8; # outbound item is  bound
 
-	# BEGIN SF binding_index
-	$index[0] = 0;
-	$index[1] = 3;
-	$index[2] = 12;
-	# END SF binding_index
 	$sfsegyread_spec ->{_binding_index_aref} = \@index;
 	return();
 
@@ -110,11 +105,6 @@ one type of dialog for each index
 #	$type[$index[1]]	=  $file_dialog_type->{_Data};
 #	$type[$index[2]]	=  $file_dialog_type->{_Data};
 
-	# BEGIN SF file_dialog_type
-	$type[$index[0]] = $file_dialog_type->{_Data};
-	$type[$index[1]] = $file_dialog_type->{_Data};
-	$type[$index[2]] = $file_dialog_type->{_Data};
-	# END SF file_dialog_type
 	$sfsegyread_spec ->{_file_dialog_type_aref} = \@type;
 	return();
 
@@ -340,8 +330,8 @@ are filtered by sunix_pl
 
 	}
 
-	my $index_aref = get_binding_index_aref();
-	my @index       = @$index_aref;
+#	my $index_aref = get_binding_index_aref();
+#	my @index       = @$index_aref;
 
 	# label 2 in GUI is input xx_file and needs a home directory
 #	$prefix[ $index[0] ] = '$DATA_SEISMIC_BIN' . ".'/'.";
@@ -352,11 +342,6 @@ are filtered by sunix_pl
 	# label 9 in GUI is input zz_file and needs a home directory
 #	$prefix[ $index[2] ] = '$DATA_SEISMIC_SU' . ".'/'.";
 
-	# BEGIN SF prefix
-	$prefix[ $index[0] ] = '$DATA_SEISMIC_BIN' . ".'/'.";
-	$prefix[ $index[1] ] = '$DATA_SEISMIC_TXT' . ".'/'.";
-	$prefix[ $index[2] ] = '$DATA_SEISMIC_RSF' . ".'/'.";
-	# END SF prefix
 	$sfsegyread_spec ->{_prefix_aref} = \@prefix;
 	return();
 
@@ -382,8 +367,8 @@ values
 
 	}
 
-	my $index_aref = get_binding_index_aref();
-	my @index       = @$index_aref;
+#	my $index_aref = get_binding_index_aref();
+#	my @index       = @$index_aref;
 
 	# label 2 in GUI is input xx_file and needs a home directory
 #	$suffix[ $index[0] ] = ''.'' . '$suffix_bin';
@@ -394,11 +379,6 @@ values
 	# label 9 in GUI is output zz_file and needs a home directory
 #	$suffix[ $index[2] ] = ''.'' . '$suffix_su';
 
-	# BEGIN SF suffix
-	$suffix[ $index[0] ] = '$suffix_bin';
-	$suffix[ $index[1] ] = '$suffix_txt';
-	$suffix[ $index[2] ] = '$suffix_rsf';
-	# END SF suffix
 	$sfsegyread_spec ->{_suffix_aref} = \@suffix;
 	return();
 

@@ -3,6 +3,7 @@ package App::SeismicUnixGui::developer::code::sunix::sfdoc;
 use strict;
 use warnings;
 use File::Spec;
+our $VERSION = '0.0.1';
 
 sub new { bless {}, shift }
 
@@ -84,6 +85,62 @@ sub parameters {
     }
 
     return { _names => \@names, _values => \@values };
+}
+
+=head1 sfdoc
+
+=head2 CHANGES and their DATES
+
+V0.0.1 December 18, 2026. Format Madagascar sections and parameter
+names as POD headings for the Tk viewer without changing the raw input.
+
+=cut
+
+sub pod_header {
+    my ($self, $program, $lines) = @_;
+    my @pod = ('=encoding utf8', '=head1 NAME');
+    my $section = '';
+    my @text = @$lines;
+    my $title = $program;
+    if (@text && $text[0] =~ /^Program\s+\Q$program\E\s*\|\s*(.*)/) {
+        $title .= " - $1";
+        shift @text;
+    }
+    push @pod, _pod_text($title);
+    for my $line (@text) {
+        next if $line =~ /^\s*$/;
+        if ($line =~ /^\s*\[([A-Z][A-Z0-9 _-]*)\]\s*$/ ||
+            $line =~ /^(SYNOPSIS|COMMENTS|PARAMETERS|DIRECTORY)\s*$/) {
+            $section = $1;
+            push @pod, "=head1 $section";
+            next;
+        }
+        if ($section eq 'PARAMETERS') {
+            if ($line =~ /^\s*([^|]+?)\s*\|\s*(\w+)\s*\|\s*=\s*([^|]*)\|([^|]*)\|(.*)$/) {
+                my ($type, $name, $value, $range, $description) = ($1,$2,$3,$4,$5);
+                s/^\s+|\s+$//g for $type, $value, $range, $description;
+                push @pod, "=head2 $name", "B<Type:> " . _pod_text($type)
+                    . (length $value ? "    B<Default:> " . _pod_text($value) : '')
+                    . (length $range ? "    B<Values:> " . _pod_text($range) : '');
+                push @pod, _pod_text($description) if length $description;
+                next;
+            }
+            push @pod, "=head2 $1" if $line =~ /^\s*\S+\s+(\w+)\s*=/;
+        }
+        push @pod, $section eq 'SYNOPSIS' ? "    $line" : _pod_text($line);
+    }
+    push @pod, '=head1 MODULE NOTES', "=head2 User's notes (Juan Lorenzo)",
+        'untested', '=cut', '=head2 CHANGES and their DATES', '=cut';
+    return join("\n\n", @pod) . "\n\n";
+}
+
+# Keep literal angle brackets and leading equals signs out of POD syntax.
+sub _pod_text {
+    my ($text) = @_;
+    return $text if $text =~ /^\s/;
+    $text =~ s/</E<lt>/g;
+    $text =~ s/^=/E<61>/;
+    return $text;
 }
 
 1;

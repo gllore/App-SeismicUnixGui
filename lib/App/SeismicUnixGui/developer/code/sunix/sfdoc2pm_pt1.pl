@@ -31,6 +31,11 @@ $developer_sunix_categories[17] = '';
 
 =head2 CHANGES and their DATES
 
+B<V1.2.2 December 18, 2026>
+
+Write Madagascar documentation as navigable POD sections and parameter
+headings in the generated module. Part 2 preserves these headings.
+
 B<V1.2.1 Dec 17 2026>
 
 Part 1 now writes C<$max_index> into each Madagascar C<*_spec.pm> file
@@ -63,7 +68,7 @@ V1.1.2 Dec 17 2026 Automatically add the selected program to the
 =cut
 
 use Moose;
-our $VERSION = '1.2.1';
+our $VERSION = '1.2.2';
 
 use FindBin qw($RealBin);
 use Cwd qw(abs_path);
@@ -114,7 +119,7 @@ $writer->set_param_names($params->{_names});
 $writer->set_param_values($params->{_values});
 # The shared writer accepts the complete documentation as an array of lines.
 $writer->set_sfdoc_aref($lines);
-$writer->write_pm();
+$writer->write_pm($doc->pod_header($program, $lines));
 $writer->write_config();
 $writer->write_spec($#names);
 

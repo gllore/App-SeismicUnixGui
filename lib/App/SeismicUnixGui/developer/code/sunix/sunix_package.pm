@@ -1,10 +1,15 @@
 package App::SeismicUnixGui::developer::code::sunix::sunix_package;
 use Moose;
-our $VERSION = '0.0.2';
+our $VERSION = '0.0.3';
 
 =head1 sunix_package.pm
 
 =head2 CHANGES and their DATES
+
+B<V0.0.3 December 18, 2026>
+
+C<write_pm()> accepts a formatted POD header from the Madagascar
+generator. Calls without a header use the original SU template.
 
 B<V0.0.2 Dec 17 2026>
 
@@ -343,7 +348,7 @@ sub write_config {
 =cut
 
 sub write_pm {
-	my ($self) = shift;
+	my ($self, $formatted_pod) = @_;
 
 	print(
 "sunix_package, write_pm: sunix_package->{_file_out}= $sunix_package->{_file_out}\n"
@@ -381,9 +386,11 @@ sub write_pm {
 		# $instantiation					->set_package_name($name);
 		# $instantiation->make_section();
 
-		# set up pod_header
-		$pod_header->set_prog_docs_aref( $sunix_package->{_sudoc_aref} );
-		$pod_header->set_header();
+        unless (defined $formatted_pod) {
+            $pod_header->set_prog_docs_aref($sunix_package->{_sudoc_aref});
+            $pod_header->set_header();
+            $formatted_pod = join '', @{ $pod_header->get_section() };
+        }
 
 		#$declaration					->set_package_name($name);
 		$declaration->make_section();
@@ -423,7 +430,7 @@ sub write_pm {
 		print $OUT @{ $header->get_package_name_section() };
 
 		# prints out to file: Sunix documentation
-		print $OUT @{ $pod_header->get_section() };
+		print $OUT $formatted_pod;
 
 # print @{ $pod_header->get_section() };
 # # print $OUT @{ $pod->header( $sunix_package->{_sudoc_aref} ) };

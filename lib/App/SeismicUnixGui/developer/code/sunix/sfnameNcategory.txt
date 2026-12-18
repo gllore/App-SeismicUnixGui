@@ -1,1 +1,1 @@
-sfsegyread  data
+sfget  header

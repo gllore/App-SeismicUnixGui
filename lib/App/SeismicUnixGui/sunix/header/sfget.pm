@@ -1,47 +1,40 @@
 package App::SeismicUnixGui::sunix::header::sfget;
 
-=head2 SYNOPSIS
+=encoding utf8
 
-PERL PROGRAM NAME: 
+=head1 NAME
 
-AUTHOR:  
+sfget - Output parameters from the header.
 
-DATE:
+=head1 SYNOPSIS
 
-DESCRIPTION:
+    sfget parform=y all=n par1 par2 ...
 
-Version:
+=head1 PARAMETERS
 
-=head2 USE
+=head2 all
 
-=head3 NOTES
+B<Type:> bool    B<Default:> n    B<Values:> [y/n]
 
-=head4 Examples
+If output all values.
 
-=head2 SYNOPSIS
+=head2 parform
 
-=head3 SEISMIC UNIX NOTES
-Program sfget | Output parameters from the header.
+B<Type:> bool    B<Default:> y    B<Values:> [y/n]
 
-[SYNOPSIS]
+If y, print out parameter=value. If n, print out value.
 
-sfget parform=y all=n par1 par2 ...
-
-[PARAMETERS]
-
-bool    | all | =n |  [y/n] | 	If output all values. 
-
-bool    | parform | =y |  [y/n] | 	If y, print out parameter=value. If n, print out value. 
-
-[DIRECTORY]
+=head1 DIRECTORY
 
 system/main
 
+=head1 MODULE NOTES
+
 =head2 User's notes (Juan Lorenzo)
+
 untested
 
 =cut
-
 
 =head2 CHANGES and their DATES
 
@@ -185,7 +178,7 @@ max index = number of input variables -1
  
 sub get_max_index {
  	  my ($self) = @_;
-    my $max_index = 1;
+    my $max_index = 36;
 
     return($max_index);
 }
